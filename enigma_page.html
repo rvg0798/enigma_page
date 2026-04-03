@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#7b4f92" />
+  <title>Enigma elegante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-sm: clamp(0.92rem, 0.86rem + 0.2vw, 1rem);
+      --text-base: clamp(1rem, 0.96rem + 0.18vw, 1.08rem);
+      --text-lg: clamp(1.2rem, 1.02rem + 0.8vw, 1.55rem);
+      --text-xl: clamp(1.6rem, 1.2rem + 1.2vw, 2.25rem);
+      --text-2xl: clamp(2.25rem, 1.35rem + 2.8vw, 3.8rem);
+      --text-3xl: clamp(3rem, 1.3rem + 4.8vw, 5.6rem);
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --bg: #fff7f3;
+      --surface: rgba(255,255,255,0.82);
+      --surface-2: #fffdf9;
+      --surface-3: #f8efe8;
+      --text: #2f1d1d;
+      --muted: #7c6666;
+      --primary: #7b4f92;
+      --primary-strong: #5a376d;
+      --rose: #da8aa6;
+      --gold: #dca447;
+      --mint: #bdd9b7;
+      --success: #2f6a32;
+      --error: #a44052;
+      --border: rgba(47,29,29,0.12);
+      --radius-md: 1rem;
+      --radius-lg: 1.5rem;
+      --radius-xl: 2rem;
+      --radius-2xl: 2.5rem;
+      --radius-full: 9999px;
+      --shadow-sm: 0 12px 24px rgba(72,40,40,0.08);
+      --shadow-md: 0 20px 40px rgba(72,40,40,0.10);
+      --shadow-lg: 0 30px 80px rgba(72,40,40,0.14);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Manrope', Arial, sans-serif;
+      --transition: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(189,217,183,0.62), transparent 28%),
+        radial-gradient(circle at top right, rgba(218,138,166,0.40), transparent 32%),
+        linear-gradient(180deg, #fff9f5, #f8efea 60%, #f3ebe6);
+    }
+
+    .page {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: max(1rem, env(safe-area-inset-top)) clamp(1rem, 3vw, 1.5rem) max(1.5rem, env(safe-area-inset-bottom));
+    }
+
+    .poster {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-2xl);
+      background: linear-gradient(180deg, rgba(255,255,255,0.82), rgba(255,253,249,0.96));
+      box-shadow: var(--shadow-lg);
+      padding: clamp(var(--space-8), 4vw, var(--space-12));
+      backdrop-filter: blur(20px);
+      isolation: isolate;
+    }
+
+    .poster::before,
+    .poster::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(18px);
+      z-index: -1;
+    }
+
+    .poster::before {
+      width: 18rem;
+      height: 18rem;
+      right: -5rem;
+      top: -5rem;
+      background: rgba(218,138,166,0.22);
+    }
+
+    .poster::after {
+      width: 16rem;
+      height: 16rem;
+      left: -4rem;
+      bottom: -4rem;
+      background: rgba(189,217,183,0.34);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      background: rgba(123,79,146,0.08);
+      border: 1px solid rgba(123,79,146,0.15);
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .crest {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, rgba(220,164,71,0.18), rgba(123,79,146,0.12));
+      border: 1px solid rgba(220,164,71,0.22);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--primary-strong);
+      letter-spacing: 0.08em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: clamp(var(--space-8), 4vw, var(--space-12));
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0 0 var(--space-4);
+      font-family: var(--font-display);
+      font-size: var(--text-3xl);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      max-width: 9ch;
+    }
+
+    .lead {
+      margin: 0 0 var(--space-6);
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .gift-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 54px;
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(248,239,232,0.92));
+      border: 1px solid rgba(123,79,146,0.12);
+      box-shadow: var(--shadow-sm);
+      font-weight: 700;
+      color: var(--primary-strong);
+    }
+
+    .gift-chip strong {
+      letter-spacing: 0.18em;
+      font-size: var(--text-lg);
+    }
+
+    .card {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(16px);
+    }
+
+    .riddle-card,
+    .unlock-card,
+    .details {
+      padding: var(--space-6);
+    }
+
+    .riddle-card {
+      display: grid;
+      gap: var(--space-5);
+    }
+
+    .riddle-head {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      align-items: flex-start;
+    }
+
+    .riddle-head h2,
+    .unlock-card h2,
+    .details h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      line-height: 1;
+    }
+
+    .seal {
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-full);
+      background: rgba(220,164,71,0.14);
+      color: #916812;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .riddle {
+      padding: var(--space-6);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(123,79,146,0.08), rgba(218,138,166,0.08));
+      border: 1px solid rgba(123,79,146,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* .riddle::after {
+      content: "✦";
+      position: absolute;
+      right: 1rem;
+      bottom: 0.6rem;
+      font-size: 2rem;
+      color: rgba(123,79,146,0.16);
+    } */
+
+    .riddle p {
+      margin: 0;
+      font-size: var(--text-lg);
+      line-height: 1.65;
+    }
+
+    .ornaments {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+
+    .egg,
+    .hat {
+      min-height: 136px;
+      border-radius: 46% 46% 42% 42% / 52% 52% 34% 34%;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.86), rgba(247,239,232,0.86));
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .egg:nth-child(2) { background: linear-gradient(180deg, rgba(189,217,183,0.35), rgba(255,255,255,0.84)); }
+    .egg:nth-child(3) { background: linear-gradient(180deg, rgba(218,138,166,0.28), rgba(255,255,255,0.84)); }
+
+    .egg::before,
+    .egg::after {
+      content: "";
+      position: absolute;
+      width: 76%;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: rgba(123,79,146,0.12);
+    }
+
+    .egg::before { transform: rotate(10deg) translateY(-14px); }
+    .egg::after { transform: rotate(-8deg) translateY(16px); }
+
+    .hat svg { width: 84%; height: auto; color: var(--primary); }
+
+    .bottom {
+      margin-top: var(--space-8);
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    .details ul {
+      margin: var(--space-5) 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .details li {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: var(--space-3);
+      align-items: start;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 50%;
+      margin-top: 0.35rem;
+      background: linear-gradient(135deg, var(--gold), var(--rose));
+      box-shadow: 0 0 0 4px rgba(220,164,71,0.1);
+    }
+
+    .unlock-card p {
+      color: var(--muted);
+      margin: var(--space-4) 0 0;
+      max-width: 50ch;
+    }
+
+    .form-wrap {
+      display: grid;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    label {
+      display: inline-block;
+      margin-bottom: var(--space-2);
+      font-size: var(--text-sm);
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-3);
+      align-items: stretch;
+    }
+
+    .input-shell {
+      display: flex;
+      align-items: center;
+      min-height: 58px;
+      padding: 0 var(--space-4);
+      border-radius: 1.2rem;
+      border: 1px solid rgba(123,79,146,0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(248,239,232,0.88));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.66), 0 8px 18px rgba(123,79,146,0.06);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+
+    .input-shell:focus-within {
+      border-color: rgba(123,79,146,0.34);
+      box-shadow: 0 0 0 4px rgba(123,79,146,0.10), 0 14px 26px rgba(123,79,146,0.08);
+      transform: translateY(-1px);
+    }
+
+    .input-shell svg {
+      flex-shrink: 0;
+      color: var(--primary);
+      margin-right: var(--space-3);
+      opacity: 0.92;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      min-height: 56px;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      padding: 0;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="text"]::placeholder {
+      color: rgba(124,102,102,0.8);
+      font-weight: 600;
+    }
+
+    .submit {
+      min-width: 150px;
+      min-height: 58px;
+      border: none;
+      border-radius: 1.2rem;
+      padding: 0 var(--space-5);
+      background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+      color: white;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), filter var(--transition);
+    }
+
+    .submit:hover,
+    .go-link:hover {
+      transform: translateY(-2px);
+      filter: saturate(1.04);
+    }
+
+    .helper {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .status {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      padding: var(--space-4) var(--space-5);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(248,239,232,0.86));
+      color: var(--muted);
+    }
+
+    .status.success {
+      border-color: rgba(47,106,50,0.20);
+      background: rgba(47,106,50,0.08);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .status.error {
+      border-color: rgba(164,64,82,0.20);
+      background: rgba(164,64,82,0.08);
+      color: var(--error);
+      font-weight: 700;
+    }
+
+    .step-unlock {
+      display: none;
+      gap: var(--space-4);
+      margin-top: var(--space-2);
+      padding: var(--space-6);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(220,164,71,0.14), rgba(189,217,183,0.18));
+      border: 1px solid rgba(220,164,71,0.22);
+      animation: rise 420ms cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .step-unlock.visible { display: grid; }
+
+    .step-unlock strong {
+      color: var(--primary-strong);
+      font-size: var(--text-lg);
+    }
+
+    .step-unlock p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .go-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      min-height: 56px;
+      padding: 0 var(--space-6);
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--gold), #bd7f1c);
+      color: white;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), filter var(--transition);
+    }
+
+    .footer-note {
+      margin-top: var(--space-8);
+      text-align: center;
+      color: var(--muted);
+      font-size: var(--text-sm);
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @media (max-width: 920px) {
+      .hero, .bottom { grid-template-columns: 1fr; }
+      h1 { max-width: none; }
+    }
+
+    @media (max-width: 640px) {
+      .poster { padding: var(--space-5); border-radius: 1.75rem; }
+      .topbar { margin-bottom: var(--space-5); }
+      .riddle-card, .unlock-card, .details { padding: var(--space-5); }
+      .riddle-head { flex-direction: column; }
+      .ornaments { grid-template-columns: 1fr; }
+      .input-row { grid-template-columns: 1fr; }
+      .submit, .go-link { width: 100%; }
+      .egg, .hat { min-height: 118px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <main class="poster" aria-labelledby="poster-title">
+      <div class="topbar">
+        <div class="tag">Enigma elegante</div>
+        <div class="crest">2026</div>
+      </div>
+
+      <section class="hero">
+        <div>
+          <div class="tag" style="margin-bottom: 1rem;">Per una creativa meravigliosa</div>
+          <h1 id="poster-title">Un enigma elegante da risolvere.</h1>
+          <p class="lead">Tutto resta misterioso finché non viene trovata la risposta giusta.</p>
+          <!-- <div class="gift-chip">
+            <span>Step bloccato</span>
+            <strong>✶ ✶ ✶</strong>
+          </div> -->
+        </div>
+
+        <aside class="riddle-card card" aria-label="Indovinello pasquale">
+          <div class="riddle-head">
+            <div>
+              <div class="tag" style="margin-bottom: 0.85rem;">Indovinello</div>
+              <!-- <div class="seal">Edizione di Pasqua</div> <br> -->
+              <h2>L'atelier delle meraviglie</h2>
+            </div>
+          </div>
+          <div class="riddle">
+            <p>
+              Creo forme senza mai scolpire,<br>
+              vesto teste senza cucire vestiti.<br>
+              Tra stoffa e fodere do fantasia…<br>
+              chi sono, dimmi, per magia?
+            </p>
+          </div>
+
+          <div class="ornaments" aria-hidden="true">
+            <div class="egg"></div>
+            <div class="egg"></div>
+            <div class="hat">
+              <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="92" cy="90" rx="76" ry="16" fill="currentColor" opacity="0.22"/>
+                <path d="M54 77C55 49 68 26 91 26C114 26 127 49 128 77" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <path d="M52 77H130" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                <path d="M66 53C74 45 108 45 116 53" stroke="#dca447" stroke-width="4" stroke-linecap="round"/>
+                <path d="M115 52C127 50 136 58 138 67C129 68 119 64 115 52Z" fill="#da8aa6"/>
+              </svg>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="bottom">
+        <!-- <section class="details card" aria-label="Dettagli locandina">
+          <h3>Atmosfera della locandina</h3>
+          <ul>
+            <li><span class="dot"></span><span>Palette primaverile con rosa cipria, lilla elegante, oro caldo e verde menta.</span></li>
+            <li><span class="dot"></span><span>Indovinello al centro, senza pulsanti inutili per mostrare la soluzione in anticipo.</span></li>
+            <li><span class="dot"></span><span>Esperienza semplice: scrivi la risposta, sblocca lo step e poi scopri cosa c'è oltre il link finale.</span></li>
+          </ul>
+        </section> -->
+
+        <section class="unlock-card card" aria-label="Sblocco dello step">
+          <div class="tag">Step segreto</div>
+          <h2>Scrivi la risposta</h2>
+          <p>Inserisci la soluzione dell'indovinello. Solo con la risposta corretta comparirà il bottone finale.</p>
+
+          <div class="form-wrap">
+            <div>
+              <label for="answerInput">La tua risposta</label>
+              <div class="input-row">
+                <div class="input-shell">
+                  <!-- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M9 3h6M8 7h8M7 11h10M8 15h8M10 19h4"></path>
+                    <path d="M4 21c2-4 5-6 8-6s6 2 8 6"></path>
+                  </svg> -->
+                  <input id="answerInput" type="text" autocomplete="off" placeholder="Scrivi qui la soluzione" aria-describedby="answerHelp" />
+                </div>
+                <button class="submit" id="checkButton" type="button">Controlla</button>
+              </div>
+            </div>
+
+            <!-- <p class="helper" id="answerHelp">La risposta corretta prevista è “la modellista di cappelli”, ma il controllo accetta anche versioni più corte come “modellista di cappelli”.</p> -->
+
+            <!-- <div class="status" id="statusBox" aria-live="polite">Inserisci la risposta per provare a sbloccare questo step.</div> -->
+
+            <div class="step-unlock" id="stepUnlock">
+              <strong>Hai sbloccato questo step! Ora puoi aprire il link qui sotto.</strong>
+              <p>Premi il bottone per continuare al passaggio successivo.</p>
+              <a class="go-link" id="goLink" href="https://drive.google.com/file/d/1gnIKQP5pld-EWn-2COY0ejWVACwBy80c/view?usp=sharing" target="_blank" rel="noopener noreferrer">Vai!</a>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- <p class="footer-note">Per usare il tuo link reale, sostituisci <code>https://example.com/regalo-pasqua</code> nel codice HTML senza cambiare il resto della pagina.</p> -->
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const acceptedAnswers = [
+        'la modellista di cappelli',
+        'modellista di cappelli',
+        'modellista cappelli',
+        'la modellista cappelli'
+      ];
+      const goUrl = 'https://drive.google.com/file/d/1gnIKQP5pld-EWn-2COY0ejWVACwBy80c/view?usp=sharing';
+
+      const answerInput = document.getElementById('answerInput');
+      const checkButton = document.getElementById('checkButton');
+      const statusBox = document.getElementById('statusBox');
+      const stepUnlock = document.getElementById('stepUnlock');
+      const goLink = document.getElementById('goLink');
+
+      function normalize(value) {
+        return value
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function showSuccess() {
+        stepUnlock.classList.add('visible');
+        goLink.href = goUrl;
+        statusBox.className = 'status success';
+        statusBox.textContent = 'Risposta corretta. Il bottone finale è adesso disponibile.';
+      }
+
+      function showError(message) {
+        stepUnlock.classList.remove('visible');
+        statusBox.className = 'status error';
+        statusBox.textContent = message;
+      }
+
+      function checkAnswer() {
+        const value = normalize(answerInput.value);
+        if (!value) {
+          showError('Scrivi una risposta prima di continuare.');
+          return;
+        }
+
+        if (acceptedAnswers.includes(value)) {
+          showSuccess();
+        } else {
+          showError('Non è la risposta giusta. Riprova pensando a chi crea cappelli con forme, stoffe e fantasia.');
+        }
+      }
+
+      checkButton.addEventListener('click', checkAnswer);
+      answerInput.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          checkAnswer();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
